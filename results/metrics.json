@@ -1,0 +1,87 @@
+{
+  "n_test_windows": 352,
+  "test_date_range": [
+    "2024-12-26",
+    "2025-12-12"
+  ],
+  "metric_units": "degrees Celsius",
+  "rnn": {
+    "mae": 1.32,
+    "rmse": 1.791
+  },
+  "lstm": {
+    "mae": 1.356,
+    "rmse": 1.774
+  },
+  "persistence": {
+    "mae": 1.396,
+    "rmse": 1.874
+  },
+  "monthly_mae": {
+    "2024-12": {
+      "rnn": 0.999,
+      "lstm": 1.278,
+      "persistence": 1.05
+    },
+    "2025-01": {
+      "rnn": 1.317,
+      "lstm": 1.259,
+      "persistence": 1.229
+    },
+    "2025-02": {
+      "rnn": 1.315,
+      "lstm": 1.435,
+      "persistence": 1.432
+    },
+    "2025-03": {
+      "rnn": 1.093,
+      "lstm": 1.359,
+      "persistence": 1.281
+    },
+    "2025-04": {
+      "rnn": 1.576,
+      "lstm": 1.729,
+      "persistence": 1.493
+    },
+    "2025-05": {
+      "rnn": 2.297,
+      "lstm": 1.903,
+      "persistence": 2.116
+    },
+    "2025-06": {
+      "rnn": 1.667,
+      "lstm": 1.772,
+      "persistence": 2.043
+    },
+    "2025-07": {
+      "rnn": 1.343,
+      "lstm": 1.391,
+      "persistence": 1.432
+    },
+    "2025-08": {
+      "rnn": 1.753,
+      "lstm": 1.62,
+      "persistence": 1.784
+    },
+    "2025-09": {
+      "rnn": 0.893,
+      "lstm": 1.024,
+      "persistence": 0.963
+    },
+    "2025-10": {
+      "rnn": 0.879,
+      "lstm": 0.869,
+      "persistence": 1.071
+    },
+    "2025-11": {
+      "rnn": 0.652,
+      "lstm": 0.71,
+      "persistence": 0.667
+    },
+    "2025-12": {
+      "rnn": 0.766,
+      "lstm": 1.007,
+      "persistence": 1.15
+    }
+  }
+}

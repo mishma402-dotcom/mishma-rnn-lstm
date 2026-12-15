@@ -1,0 +1,91 @@
+{
+  "dataset_title": "Daily weather observations, Lahore, Pakistan",
+  "collected_by": "source/collect_data.py (programmatic download)",
+  "collected_at_utc": "2026-12-13T16:06:57+00:00",
+  "source": "https://meteostat.net / https://dev.meteostat.net/python/",
+  "data_license": "CC BY-NC-SA 4.0 (Meteostat data licence)",
+  "attribution": "Data provided by Meteostat (https://meteostat.net), derived from NOAA/GHCN and METAR sources.",
+  "geography": {
+    "city": "Lahore",
+    "country": "Pakistan",
+    "region": "Punjab",
+    "approx_lat": 31.55,
+    "approx_lon": 74.35,
+    "climate": "hot semi-arid"
+  },
+  "station_selected": {
+    "id": "41640",
+    "name": "Lahore City"
+  },
+  "stations_considered": {
+    "41641": {
+      "rows": 3926,
+      "missing_profile": {
+        "temp": 0.0008,
+        "tmin": 0.146,
+        "tmax": 0.146,
+        "rhum": 0.001,
+        "wspd": 0.0132,
+        "pres": 0.2644,
+        "mean_missing_pct": 0.0952
+      }
+    },
+    "41640": {
+      "rows": 2759,
+      "missing_profile": {
+        "temp": 0.0,
+        "tmin": 0.0167,
+        "tmax": 0.0,
+        "rhum": 0.0207,
+        "wspd": 0.0207,
+        "pres": 0.0207,
+        "mean_missing_pct": 0.0131
+      }
+    }
+  },
+  "date_range": [
+    "2019-01-01",
+    "2025-12-12"
+  ],
+  "window_selection": {
+    "rule": "keep the longest suffix of years with >= 90% of calendar days present",
+    "first_year": 2019,
+    "per_year_coverage": {
+      "2015": 0.055,
+      "2016": 0.03,
+      "2017": 0.03,
+      "2018": 0.49,
+      "2019": 1.0,
+      "2020": 1.0,
+      "2021": 1.0,
+      "2022": 1.0,
+      "2023": 1.0,
+      "2024": 1.0,
+      "2025": 1.0
+    },
+    "reason": "the station feed is complete from 2019 onwards; 2015-2018 contain only a handful of observations per year, and sliding windows over them would span months of calendar time"
+  },
+  "excluded_features": {
+    "prcp": "precipitation missing in 100% of rows at the selected station -> imputation would fabricate half the signal"
+  },
+  "granularity": "daily",
+  "parameters_requested": [
+    "TEMP",
+    "TMIN",
+    "TMAX",
+    "RHUM",
+    "PRCP",
+    "WSPD",
+    "PRES"
+  ],
+  "data_dictionary": {
+    "temp": "daily mean air temperature (deg C)  -> prediction TARGET",
+    "tmin": "daily minimum temperature (deg C)",
+    "tmax": "daily maximum temperature (deg C)",
+    "rhum": "mean relative humidity (%)",
+    "prcp": "total precipitation (mm)",
+    "wspd": "max sustained wind speed (km/h)",
+    "pres": "mean sea-level pressure (hPa)"
+  },
+  "pre_filter_note": "Raw values as returned by Meteostat; cleaning, feature engineering and splitting happen in source/prepare_data.py."
+}

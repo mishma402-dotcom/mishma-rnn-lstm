@@ -1,0 +1,65 @@
+{
+  "note": "Identical splits are reused by BOTH models (RNN and LSTM).",
+  "station_id": "41640",
+  "seq_len": 30,
+  "horizon": 1,
+  "target": "temp",
+  "features": [
+    "temp",
+    "tmin",
+    "tmax",
+    "rhum",
+    "wspd",
+    "pres",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "excluded_features": {
+    "prcp": "49% missing in selected station feed -> imputation would fabricate half the signal"
+  },
+  "split_strategy": "chronological 70/15/15 on daily rows; windows built inside each contiguous chunk (no leakage across boundaries); no shuffling",
+  "split_ranges": {
+    "train": {
+      "rows": 1776,
+      "first_date": "2019-01-01",
+      "last_date": "2023-11-11",
+      "n_windows": 1746
+    },
+    "val": {
+      "rows": 380,
+      "first_date": "2023-11-12",
+      "last_date": "2024-11-25",
+      "n_windows": 350
+    },
+    "test": {
+      "rows": 382,
+      "first_date": "2024-11-26",
+      "last_date": "2025-12-12",
+      "n_windows": 352
+    }
+  },
+  "standardization": {
+    "method": "z-score, parameters from TRAIN chunk only",
+    "mean": {
+      "temp": 24.868581,
+      "tmin": 20.248029,
+      "tmax": 30.061993,
+      "rhum": 62.414414,
+      "wspd": 2.886824,
+      "pres": 1008.276182,
+      "doy_sin": 0.011275,
+      "doy_cos": -0.024998
+    },
+    "std": {
+      "temp": 7.601679,
+      "tmin": 7.486424,
+      "tmax": 7.717625,
+      "rhum": 14.968228,
+      "wspd": 2.098108,
+      "pres": 7.667073,
+      "doy_sin": 0.712823,
+      "doy_cos": 0.700808
+    }
+  },
+  "seed": 42
+}
